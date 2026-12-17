@@ -1,12 +1,14 @@
-import { Stack, Typography } from "@mui/material";
-import { Gauge } from "@mui/x-charts";
+import { Stack, Typography } from '@mui/material';
+import { Gauge } from '@mui/x-charts';
 
-export function GaugeChart({ value, label, fillColor, textFooter }: {
+interface GaugeChartProps {
   value: number;
   label: string;
   fillColor: string;
   textFooter: string;
-}) {
+}
+
+export function GaugeChart({ value, label, fillColor, textFooter }: GaugeChartProps) {
   return (
     <Stack alignItems="center">
       <Gauge
@@ -19,20 +21,20 @@ export function GaugeChart({ value, label, fillColor, textFooter }: {
         innerRadius="85%"
         outerRadius="100%"
         sx={{
-          "& .MuiGauge-valueArc": {
+          '& .MuiGauge-valueArc': {
             fill: fillColor,
           },
-          "& .MuiGauge-referenceArc": {
-            fill: "#e0e0e0",
+          '& .MuiGauge-referenceArc': {
+            fill: '#e0e0e0',
           },
-          "& .MuiGauge-valueText": {
+          '& .MuiGauge-valueText': {
             fontSize: 42,
             fontWeight: 700,
           },
         }}
       />
 
-      <Typography variant="h6" fontWeight={700} mt={2}>
+      <Typography component="h3" variant="h6" fontWeight={700} mt={2}>
         {textFooter}
       </Typography>
     </Stack>
